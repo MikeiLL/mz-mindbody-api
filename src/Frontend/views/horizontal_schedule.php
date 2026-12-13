@@ -59,14 +59,7 @@ if ( empty( $data->horizontal_schedule ) ) {
                 <?php echo esc_html(gmdate( $data->time_format, strtotime( $class->start_datetime ) ) . ' - ' . gmdate( $data->time_format, strtotime( $class->end_datetime ) ), 'mz-mindbody-api'); ?><br />
                     <span class="mz_hidden mz_time_of_day"><?php echo esc_html($class->part_of_day, 'mz-mindbody-api'); ?></span>
                 <?php if ( ! in_array( 'signup', $data->hide, true ) ) : ?>
-                    <?php wp_kses($class->sign_up_link->output(), [
-                      'a'      => [
-                          'href'  => [],
-                          'title' => [],
-                          'class' => [],
-                          'id' => [],
-                      ],
-                  ]); ?>
+                    <?php $class->sign_up_link->output(); ?>
                 <?php endif; ?>
                 </td>
                 <td class="mz_classDetails">
