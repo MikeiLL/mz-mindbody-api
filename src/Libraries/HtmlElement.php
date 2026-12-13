@@ -154,55 +154,37 @@ class HtmlElement {
      * @return void.
      */
     function output() {
-        echo wp_kses($this->build(), [
-          "div" => [
-            "div" => [
-                "class" => [],
-                "id" => [],
-                "title" => [],
-              ],
-              "a" => [
-                "class" => [],
-                "id" => [],
-                "title" => [],
-                "href" => [],
-                "target" => [],
-                "data-classid" => [],
-                "data-classname" => [],
-                "data-staffname" => [],
-                "data-time" => [],
-              ],
-              "span" => [
-                "class" => [],
-                "id" => [],
-                "title" => [],
-              ],
-              "p" => [
-                "class" => [],
-                "id" => [],
-                "title" => [],
-              ],
-              "h1" => [
-                "class" => [],
-                "id" => [],
-                "title" => [],
-              ],
-              "h2" => [
-                "class" => [],
-                "id" => [],
-                "title" => [],
-              ],
-              "h3" => [
-                "class" => [],
-                "id" => [],
-                "title" => [],
-              ],
-              "h4" => [
-                "class" => [],
-                "id" => [],
-                "title" => [],
-              ]
-          ]
-        ]);
+        $common_attributes = array(
+            'class' => true,
+            'id'    => true,
+            'title' => true,
+        );
+
+        echo wp_kses( $this->build(), array(
+            'div'  => $common_attributes,
+            'a'    => $common_attributes + array(
+                'href'                  => true,
+                'target'                => true,
+                'data-classdescription' => true,
+                'data-classid'          => true,
+                'data-classname'        => true,
+                'data-nonce'            => true,
+                'data-siteid'           => true,
+                'data-staffid'          => true,
+                'data-staffimage'       => true,
+                'data-staffname'        => true,
+                'data-sub'              => true,
+                'data-target'           => true,
+                'data-time'             => true,
+            ),
+            'span' => $common_attributes,
+            'p'    => $common_attributes,
+            'h1'   => $common_attributes,
+            'h2'   => $common_attributes,
+            'h3'   => $common_attributes,
+            'h4'   => $common_attributes,
+            'svg'  => array( 'class' => true ),
+            'use'  => array( 'xlink:href' => true ),
+        ) );
     }
 }
