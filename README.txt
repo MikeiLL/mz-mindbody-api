@@ -61,6 +61,11 @@ You need to register a developer account with MindBody, which costs $11+ per web
 
 == Changelog ==
 
+= v2.10.12 =
+Correct the WordPress HTML allowlist so the schedule renders booking, class, and instructor anchors again.
+Preserve the grid booking icon and popup attributes while still stripping unapproved attributes.
+Remove the redundant sanitization call from the horizontal schedule template.
+
 = v2.10.11 =
 Again, for now, remove more Session remnants. Keep the plugin simple.
 
