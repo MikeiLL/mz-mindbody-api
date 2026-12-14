@@ -203,6 +203,7 @@ class Display extends Interfaces\ShortcodeScriptLoader {
                 'locations'             => 1,
                 'account'               => 0,
                 'filter'                => 0,
+                'instructor_filter'     => 0,
                 'hide_cancelled'        => 0,
                 'grid'                  => 0,
                 'advanced'              => 0,

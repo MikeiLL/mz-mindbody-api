@@ -110,6 +110,25 @@ td.hidden {
   margin-left: .5em;
 }
 
+.mz-instructor-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5em;
+  margin: 1em 0;
+
+  select {
+    min-width: 14em;
+    padding: .4em .6em;
+    font: inherit;
+  }
+}
+
+.mz-instructor-filter-empty {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 .mz-staff-thumb {
   height: 240px;
   margin-bottom: 1rem;

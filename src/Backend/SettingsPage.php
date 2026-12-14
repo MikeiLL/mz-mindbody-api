@@ -449,6 +449,7 @@ class SettingsPage {
         $return .= '<li><strong>locations</strong>: ' . __( '(numeric) List of IDs of MBO locations to display', 'mz-mindbody-api' ) . '</li>';
         $return .= '<li><strong>account</strong>: ' . __( '(numeric) Which MBO account to display schedule for', 'mz-mindbody-api' ) . '</li>';
         $return .= '<li><strong>filter</strong>: ' . __( '(boolean) Option to show a filter by class type, teacher.', 'mz-mindbody-api' ) . '</li>';
+        $return .= '<li><strong>instructor_filter</strong>: ' . __( '(boolean) Show a dropdown to filter the schedule by instructor. Use instead of filter.', 'mz-mindbody-api' ) . '</li>';
         $return .= '<li><strong>grid</strong>: ' . __( '(boolean) Display schedule in grid format as opposed to list', 'mz-mindbody-api' ) . '</li>';
         $return .= '<li><strong>advanced</strong>: ' . __( '(boolean) Allow users to sign in directory from WordPress site', 'mz-mindbody-api' ) . '</li>';
         $return .= '<li><strong>hide</strong>: ' . __( 'Remove any of following from display: teacher, signup, duration, session-type', 'mz-mindbody-api' ) . '</li>';

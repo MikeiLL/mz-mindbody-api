@@ -54,7 +54,7 @@ if ( empty( $data->horizontal_schedule ) ) {
         <?php if ( ! empty( $classes ) ) : ?>
             <?php foreach ( $classes as $k => $class ) : ?>
               <?php $location_string = $class->studio_location_id . ' ' . $class->session_type_css . ' ' . $class->class_name_css; ?>
-            <tr class="mz_schedule_table mz_description_holder mz_location_<?php echo esc_html($location_string, 'mz-mindbody-api'); ?>">
+            <tr class="mz_schedule_table mz_description_holder mz_location_<?php echo esc_html($location_string, 'mz-mindbody-api'); ?>" data-instructor="<?php echo esc_attr( $class->staff_name ); ?>">
                 <td class="mz_date_display" data-time="<?php echo esc_html($class->start_datetime, 'mz-mindbody-api'); ?>">
                 <?php echo esc_html(gmdate( $data->time_format, strtotime( $class->start_datetime ) ) . ' - ' . gmdate( $data->time_format, strtotime( $class->end_datetime ) ), 'mz-mindbody-api'); ?><br />
                     <span class="mz_hidden mz_time_of_day"><?php echo esc_html($class->part_of_day, 'mz-mindbody-api'); ?></span>

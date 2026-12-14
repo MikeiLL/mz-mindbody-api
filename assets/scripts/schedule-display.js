@@ -5,6 +5,7 @@
       var display_schedule_nonce = mz_mindbody_schedule.display_schedule_nonce,
           atts = mz_mindbody_schedule.atts,
           container = $('#mzScheduleDisplay'),
+          instructorSelect = $('#mzInstructorFilter'),
           htmlRegistrants = '',
           // TODO use Ajax event handlers to globally handle loader spinners: https://stackoverflow.com/a/40513161/2223106
           spinner = '<div class="d-flex justify-content-center"><div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div></div>';
@@ -33,6 +34,66 @@
 
       // Run our Init function
       stripe_and_filter();
+
+      instructorSelect.on('change', function () {
+          apply_instructor_filter();
+          stripe_table($('table.mz-schedule-table, table.mz-schedule-filter'));
+      });
+
+      /**
+       * Rebuild instructor options from the displayed week, keeping the current selection.
+       */
+      function populate_instructor_options() {
+          var selected = instructorSelect.val() || '',
+              names = {};
+          $('#mzScheduleDisplay [data-instructor]').each(function () {
+              var name = this.getAttribute('data-instructor');
+              if (name) {
+                  names[name] = true;
+              }
+          });
+          if (selected) {
+              names[selected] = true;
+          }
+          instructorSelect.find('option').not(':first').remove();
+          Object.keys(names).sort(function (a, b) {
+              return a.localeCompare(b);
+          }).forEach(function (name) {
+              instructorSelect.append($('<option>').val(name).text(name));
+          });
+          instructorSelect.val(selected);
+      }
+
+      /**
+       * Show only the selected instructor's classes and hide days or time slots left empty.
+       */
+      function apply_instructor_filter() {
+          var selected = instructorSelect.val() || '',
+              matches = function () {
+                  return !selected || this.getAttribute('data-instructor') === selected;
+              };
+
+          $('#mz_horizontal_schedule tbody').each(function () {
+              var rows = $(this).find('tr[data-instructor]'),
+                  hasMatches = !selected || rows.filter(matches).length > 0;
+              rows.hide().filter(matches).show();
+              $(this).toggle(hasMatches).prev('thead').toggle(hasMatches);
+          });
+
+          $('#gridDisplay tbody tr').each(function () {
+              var classes = $(this).find('[data-instructor]');
+              classes.hide().filter(matches).show();
+              $(this).find('td hr').toggle(!selected);
+              $(this).toggle(!selected || classes.filter(matches).length > 0);
+          });
+
+          $('.mz-instructor-filter-empty').toggleClass('mz_hidden',
+              !selected || $('.mz-schedule-display:not(.mz_hidden) [data-instructor]').filter(matches).length > 0);
+      }
+
+      function stripe_table(table) {
+          table.find('tr').removeClass('striped').filter(':visible:even').addClass('striped');
+      }
 
       /**
        * Navigate Schedule
@@ -256,13 +317,16 @@
        * Stripe the Table and if Filter is enabled, init the filter.
        */
       function stripe_and_filter() {
+          if (instructorSelect.length) {
+              populate_instructor_options();
+              apply_instructor_filter();
+          }
+
           /*
            * Filter Table Init
            *
            */
-          var stripeTable = function (table) { //stripe the table (jQuery selector)
-              table.find('tr').removeClass('striped').filter(':visible:even').addClass('striped');
-          };
+          var stripeTable = stripe_table;
 
           if ($('table.mz-schedule-filter').length) {
               $('table.mz-schedule-filter').filterTable({
