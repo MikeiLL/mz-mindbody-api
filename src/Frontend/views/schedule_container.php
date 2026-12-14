@@ -23,6 +23,16 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 </div>
 <?php endif; ?>
 
+<?php if ( 1 === (int) $data->atts['instructor_filter'] ) : ?>
+<div class="mz-instructor-filter">
+    <label for="mzInstructorFilter"><?php esc_html_e( 'Instructor', 'mz-mindbody-api' ); ?></label>
+    <select id="mzInstructorFilter">
+        <option value=""><?php esc_html_e( 'All Instructors', 'mz-mindbody-api' ); ?></option>
+    </select>
+    <p class="mz-instructor-filter-empty mz_hidden" role="status"><?php esc_html_e( 'No classes with this instructor in the displayed schedule.', 'mz-mindbody-api' ); ?></p>
+</div>
+<?php endif; ?>
+
 <div class="d-flex justify-content-center">
     <div id="mzScheduleDisplay" class="mz_mbo_schedule">
         <?php

@@ -72,7 +72,7 @@ if ( empty( $data->grid_schedule ) ) {
                 foreach ( $day_slot as $class ) :
                     $classes--;
                     ?>
-                    <div class="mz_schedule_table mz_description_holder mz_location_<?php echo $class->studio_location_id . ' ' . $class->session_type_css . ' ' . $class->class_name_css; ?>">
+                    <div class="mz_schedule_table mz_description_holder mz_location_<?php echo $class->studio_location_id . ' ' . $class->session_type_css . ' ' . $class->class_name_css; ?>" data-instructor="<?php echo esc_attr( $class->staff_name ); ?>">
                     <?php $class->class_name_link->output(); ?>&nbsp;
                     <?php
                     if ( ! in_array( 'teacher', $data->hide, true ) ) :
